@@ -41,7 +41,7 @@ const analysisState = { controller: null, proposal: null, basis: "" };
 const serverReading = window.location.origin === "http://127.0.0.1:4319";
 const localFile = window.location.protocol === "file:";
 const pagesReaderOrigin = "https://kai051484moto-dev.github.io";
-const pagesReader = window.location.origin === pagesReaderOrigin && /^\/ref-desk\/(?:index\.html)?$/.test(window.location.pathname);
+const pagesReader = window.location.origin === pagesReaderOrigin && /^\/REF_DESK\/(?:index\.html)?$/.test(window.location.pathname);
 const readerOrigin = localFile ? "null" : pagesReaderOrigin;
 let extensionReady = false;
 let readerRequestNumber = 0;
