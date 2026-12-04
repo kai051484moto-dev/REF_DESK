@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191a24">
+  <meta name="description" content="制作の参考にしたい動画、投稿、画像のリンクをまとめる個人用リファレンス集。">
+  <title>REF DESK — リファレンス集</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="reference-analysis.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">メインコンテンツへ</a>
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="REF DESK ホーム"><span class="brand-mark" aria-hidden="true"></span>REF<span class="brand-light">DESK</span></a>
+    <nav class="navigation" aria-label="資料の絞り込み">
+      <p class="nav-heading">リファレンス</p>
+      <button type="button" class="nav-button" data-view="all" aria-pressed="true"><span aria-hidden="true">▦</span>すべての資料 <small id="all-count">0</small></button>
+      <button type="button" class="nav-button" data-view="favorites" aria-pressed="false"><span aria-hidden="true">☆</span>お気に入り <small id="favorite-count">0</small></button>
+      <p class="nav-heading categories-heading">制作ジャンル</p>
+      <div id="category-nav"></div>
+    </nav>
+    <div class="backup">
+      <p class="nav-heading">バックアップ</p>
+      <button type="button" class="nav-button" id="export-button"><span aria-hidden="true">↓</span>書き出し</button>
+      <button type="button" class="nav-button" id="import-button"><span aria-hidden="true">↑</span>読み込み</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header class="topbar">
+      <span class="breadcrumb">マイコレクション <span aria-hidden="true">/</span> リファレンス集</span>
+      <button type="button" class="primary" id="add-reference"><span aria-hidden="true">＋</span> 資料を追加</button>
+    </header>
+    <div class="workspace">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <h1 id="page-title">リファレンス集<span aria-hidden="true">.</span></h1>
+          <p>映像、絵、CG。制作のヒントを、ひとつの場所に。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </section>
+
+      <details class="discovery" id="discovery">
+        <summary class="discovery-summary">
+          <span class="search-icon" aria-hidden="true"></span>
+          <span><strong>資料を探す</strong><small>ソフト・テーマから検索</small></span>
+        </summary>
+          <form class="discovery-search-panel" id="discovery-form" action="https://www.google.com/search" target="_blank" rel="noopener">
+            <fieldset>
+              <legend>ソフト</legend>
+              <div class="discovery-options" id="discovery-software"></div>
+            </fieldset>
+            <fieldset>
+              <legend>テーマ</legend>
+              <div class="discovery-topics" id="discovery-topics"></div>
+            </fieldset>
+            <fieldset>
+              <legend>検索語の言語</legend>
+              <div class="discovery-options">
+                <label class="discovery-option"><input type="radio" name="language" value="ja" checked><span>日本語</span></label>
+                <label class="discovery-option"><input type="radio" name="language" value="en"><span>英語</span></label>
+              </div>
+              <div class="discovery-query">
+                <input type="search" id="discovery-keyword" name="q" placeholder="追加キーワード（例：オフロード車）" aria-label="追加キーワード" maxlength="180">
+                <button class="primary" type="submit">Googleで検索</button>
+              </div>
+              <p class="discovery-hint">ソフトとテーマの検索語に、入力したキーワードを追加します。</p>
+              <p id="discovery-preview" aria-live="polite"></p>
+            </fieldset>
+            <nav class="discovery-destinations" id="discovery-destinations" aria-label="検索先"></nav>
+          </form>
+          <section class="discovery-resources" aria-labelledby="discovery-resources-title">
+            <h2 id="discovery-resources-title">すぐ見られる資料</h2>
+            <div class="discovery-cards" id="discovery-resources"></div>
+          </section>
+      </details>
+
+      <section class="source-section" aria-labelledby="sources-title">
+        <h2 id="sources-title">出典から探す</h2>
+        <div id="source-filters" class="source-filters" aria-label="出典で絞り込み"></div>
+      </section>
+
+      <section class="collection" aria-labelledby="collection-title">
+        <div class="collection-toolbar">
+          <div class="collection-heading"><h2 id="collection-title">すべての資料</h2><span id="result-count" aria-live="polite"></span></div>
+          <div class="collection-controls">
+            <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="タイトル・タグ・要点を検索" aria-label="資料を検索"></label>
+            <label class="select-wrap"><span class="visually-hidden">使用ソフトで絞り込み</span><select id="software-filter"><option value="">すべてのソフト</option></select></label>
+            <label class="select-wrap"><span class="visually-hidden">並び替え</span><select id="sort"><option value="newest">追加が新しい順</option><option value="oldest">追加が古い順</option><option value="title">タイトル順</option></select></label>
+          </div>
+        </div>
+        <div class="preset-tags" id="tag-filters" aria-label="拡張機能のタグで絞り込み"></div>
+        <p class="status" id="status" role="status" hidden></p>
+        <div id="cards" class="cards"></div>
+        <div id="empty-state" class="empty" hidden>
+          <div class="empty-icon" aria-hidden="true"><i></i></div>
+          <h3 id="empty-title"></h3>
+          <p id="empty-copy"></p>
+          <button type="button" id="empty-action" class="secondary"></button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="reference-form">
+      <header class="dialog-heading"><h2 id="editor-title">資料を追加</h2><button type="button" class="icon-button" data-close="editor" aria-label="閉じる">×</button></header>
+      <label class="field">元のリンク <span class="required">必須</span><input name="url" type="url" required placeholder="https://…" maxlength="4096" autofocus></label>
+      <p class="field-hint" id="source-hint">URLから出典を判別します。</p>
+      <details class="analysis-tools" id="analysis-tools">
+        <summary>資料を読み取り・解析</summary>
+        <p class="field-hint" id="analysis-mode"></p>
+        <details id="reader-setup" class="reader-setup" hidden>
+          <summary>Edgeの自動読み取りを設定</summary>
+          <ol>
+            <li>Edgeのアドレスバーで <code>edge://extensions</code> を開き、「開発者モード」をオンにします。</li>
+            <li>「展開して読み込み」から <code>edge-reader</code> フォルダーを選びます。手元にない場合は <a href="https://github.com/kai051484moto-dev/ref-desk/archive/refs/heads/main.zip">GitHubからZIPを取得</a>し、展開してください。</li>
+            <li id="reader-file-permission">ローカルのHTMLを使う場合は「ファイルの URL へのアクセスを許可する」をオンにします。</li>
+            <li>拡張機能を読み込んだあと、このページを再読み込みします。追加済みの場合は拡張機能の「更新」を押してからページを再読み込みします。</li>
+          </ol>
+        </details>
+        <label class="field">本文・字幕を使う<textarea id="analysis-input" rows="3" maxlength="15000" placeholder="投稿本文・記事・文字起こしなどを貼り付け"></textarea></label>
+        <button id="run-analysis" class="secondary" type="button">読み取り・解析</button>
+        <p id="analysis-status" class="field-hint" role="status"></p>
+        <div id="analysis-proposal" class="analysis-proposal" hidden>
+          <h3>解析結果</h3>
+          <p id="proposal-classification"></p>
+          <p id="proposal-summary"></p>
+          <p id="proposal-guidance"></p>
+          <button id="apply-analysis" class="primary" type="button">提案を編集欄に反映</button>
+        </div>
+      </details>
+      <label class="field">タイトル<input name="title" type="text" maxlength="160" placeholder="例：光と影の切り替えが印象的な映像"></label>
+      <div class="field-row">
+        <label class="field">制作ジャンル<select name="category" id="editor-category"></select></label>
+        <label class="field">使用ソフト<select name="software" id="editor-software"><option value="">未指定</option></select></label>
+      </div>
+      <label class="field">タグ<input name="tags" type="text" maxlength="1000" placeholder="例：光、カット割り、プラグイン名"></label>
+      <div class="preset-tags" id="editor-tag-presets" aria-label="タグ候補"></div>
+      <label class="field">メモ<textarea name="notes" rows="3" maxlength="5000" placeholder="気になった点や制作に活かしたいこと"></textarea></label>
+      <details id="analysis-fields" class="analysis-tools">
+        <summary>要点・制作の着眼点</summary>
+        <label class="field">資料の要点<textarea name="summary" rows="3" maxlength="2000"></textarea></label>
+        <label class="field">制作の着眼点<textarea name="guidance" rows="3" maxlength="3000"></textarea></label>
+      </details>
+      <label class="field">サムネイル画像のURL<input name="thumbnail" type="url" maxlength="4096" placeholder="https://…"></label>
+      <p class="field-hint">任意。YouTubeの動画は画像URLを空欄にするとサムネイルを表示します。</p>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <footer class="dialog-actions"><button type="button" class="secondary" data-close="editor">キャンセル</button><button type="submit" class="primary">保存する</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <form method="dialog">
+      <header class="dialog-heading"><h2 id="remove-title">資料を削除しますか？</h2></header>
+      <p id="remove-name"></p>
+      <footer class="dialog-actions"><button class="secondary" value="cancel" autofocus>キャンセル</button><button class="danger" value="remove">削除する</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
