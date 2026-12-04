@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "REF DESK 公開資料リーダー",
+  "description": "REF DESKのローカルページで公開資料の文章を読み取ります。",
+  "version": "1.1.0",
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://publish.twitter.com/*",
+    "https://www.pinterest.com/*",
+    "https://www.autodesk.com/*",
+    "https://help.autodesk.com/*",
+    "https://www.adobe.com/*",
+    "https://helpx.adobe.com/*",
+    "https://www.artstation.com/*",
+    "https://artstation.com/*",
+    "https://motionographer.com/*",
+    "https://www.behance.net/*",
+    "https://polyhaven.com/*",
+    "https://line-of-action.com/*",
+    "https://tips.clip-studio.com/*",
+    "https://www.clipstudio.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "file:///C:/AI_development/reference/index.html*",
+        "file:///c:/AI_development/reference/index.html*",
+        "https://kai051484moto-dev.github.io/ref-desk/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
